@@ -104,28 +104,14 @@ make clean    # removes object files and a.out
 
 **Makefile:**
 
-```make
-CC      = gcc
-CFLAGS  = -Wall -Wextra
-TARGET  = a.out
-OBJ     = main.o check.o fun.o
-
-all: $(TARGET)
-
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
-
-main.o: main.c main.h
-	$(CC) $(CFLAGS) -c main.c
-
-check.o: check.c main.h
-	$(CC) $(CFLAGS) -c check.c
-
-fun.o: fun.c main.h
-	$(CC) $(CFLAGS) -c fun.c
-
-clean:
-	rm -f $(OBJ) $(TARGET)
+```make./a.out	: main.o check.o fun.o
+gcc main.o check.o fun.o
+main.o: main.c
+	gcc -c main.c
+check.o: check.c
+	gcc -c check.c
+fun.o: fun.c
+	gcc -c fun.c
 ```
 
 ---
